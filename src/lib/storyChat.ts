@@ -12,16 +12,20 @@ export function inferCharacterMood(text?: string): CharacterMood {
   const lower = text.toLowerCase();
 
   if (
-    /😭|😢|maaf|sedih|panik|takut|rugi|dirumahkan|kelaparan|belum ngerjain|parah|bingung/.test(
+    /😭|😢|maaf|sedih|panik|takut|rugi|dirumahkan|kelaparan|belum ngerjain|parah|bingung|kecewa|kesal|jebakan|menyalahkan|sakit|berhenti beroperasi|terpaksa|gagal/.test(
       lower,
     )
   ) {
     return 'worried';
   }
-  if (/seriusan|\?!|hah|woy|kaget|hilang lagi|ternyata/.test(lower)) {
+  if (/seriusan|\?!|hah|woy|kaget|hilang lagi|ternyata|ramai|menyebar|mengejek|menjauh/.test(lower)) {
     return 'surprised';
   }
-  if (/asik|hebat|terima kasih|makasih|setuju|bagus|semangat|selamat|hahaha|😊|😄/.test(lower)) {
+  if (
+    /asik|hebat|terima kasih|makasih|setuju|bagus|semangat|selamat|hahaha|😊|😄|sepakat|lega|terbantu|terbuka|memahami|bersedia/.test(
+      lower,
+    )
+  ) {
     return 'happy';
   }
   if (/\?|menurutmu|gimana|bagaimana|kenapa|siapa|cek dulu/.test(lower)) {

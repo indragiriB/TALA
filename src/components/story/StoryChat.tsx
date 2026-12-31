@@ -96,12 +96,21 @@ function getSpeakerBadgeClass(name: string): string {
   return SPEAKER_BADGE_COLORS[hash % SPEAKER_BADGE_COLORS.length];
 }
 
+const REACTION_BADGE: Record<CharacterMood, { label: string; badgeClass: string }> = {
+  happy: { label: '😊 Lega', badgeClass: 'bg-peach text-ink' },
+  surprised: { label: '😮 Kaget', badgeClass: 'bg-sky text-ink' },
+  worried: { label: '😟 Terdampak', badgeClass: 'bg-blush text-ink' },
+  thinking: { label: '🤔 Menimbang', badgeClass: 'bg-lavender text-ink' },
+  idle: { label: '💬 Menyimak', badgeClass: 'bg-surface text-ink' },
+};
+
 function StageSprite({
   name,
   mood,
   isTalking,
   isDimmed = false,
   isUser = false,
+  reactionBadge,
   sizeClass,
 }: {
   name: string;
@@ -109,6 +118,7 @@ function StageSprite({
   isTalking: boolean;
   isDimmed?: boolean;
   isUser?: boolean;
+  reactionBadge?: { label: string; badgeClass: string };
   sizeClass: string;
 }) {
   const [tapCount, setTapCount] = useState(0);
@@ -183,6 +193,17 @@ function StageSprite({
           className="animate-reaction-pop pointer-events-none absolute top-2 right-0 rounded-full border-2 border-ink bg-surface px-2.5 py-1 text-xs font-extrabold leading-none text-ink shadow-soft"
         >
           {WAVE_WORDS[(tapCount - 1) % WAVE_WORDS.length]}
+        </span>
+      ) : reactionBadge ? (
+        <span
+          key={`reaction-${reactionBadge.label}`}
+          aria-hidden="true"
+          className={cn(
+            'animate-reaction-pop pointer-events-none absolute top-2 right-0 rounded-full border-2 border-ink px-2.5 py-1 text-xs font-extrabold leading-none shadow-soft',
+            reactionBadge.badgeClass,
+          )}
+        >
+          {reactionBadge.label}
         </span>
       ) : null}
     </button>
@@ -440,6 +461,16 @@ export function StoryChat({
         ? 'grid-cols-1 sm:grid-cols-2'
         : 'grid-cols-1';
 
+  const consequenceMood: CharacterMood = pendingChoice
+    ? inferCharacterMood(pendingChoice.consequence ?? pendingChoice.text)
+    : 'thinking';
+  const userReactionMood: CharacterMood =
+    consequenceMood === 'worried'
+      ? 'thinking'
+      : consequenceMood === 'surprised'
+        ? 'surprised'
+        : 'happy';
+
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-slate-900">
       {/* Latar pixel-art animasi penuh layar */}
@@ -519,12 +550,12 @@ export function StoryChat({
           <div className="flex items-end justify-center sm:pl-4 md:pl-8">
             {pendingChoice ? (
               <StageSprite
-                key={`left-dim-${firstCharacter}`}
+                key={`react-${pendingChoice.id}-${consequenceMood}`}
                 name={beats[beats.length - 1]?.speaker ?? firstCharacter}
-                mood="thinking"
+                mood={consequenceMood}
                 isTalking={false}
-                isDimmed
-                sizeClass="hidden size-32 sm:block md:size-44"
+                reactionBadge={REACTION_BADGE[consequenceMood]}
+                sizeClass="size-32 sm:size-44 md:size-52"
               />
             ) : (
               <StageSprite
@@ -554,12 +585,12 @@ export function StoryChat({
           <div className="flex items-end justify-center sm:pr-4 md:pr-8">
             {pendingChoice ? (
               <StageSprite
-                key="stage-user"
+                key={`stage-user-${pendingChoice.id}`}
                 name="Kamu"
-                mood="happy"
+                mood={userReactionMood}
                 isTalking={false}
                 isUser
-                sizeClass="size-32 sm:size-48 md:size-56 lg:size-64"
+                sizeClass="size-32 sm:size-44 md:size-52"
               />
             ) : secondarySpeaker ? (
               <StageSprite
