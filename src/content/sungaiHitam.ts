@@ -287,6 +287,13 @@ export const sungaiHitamCase: Case = {
         'Pabrik tahu Pak Darto berhenti beroperasi. Aroma khas dan suara mesin yang biasa terdengar setiap pagi kini hilang. Dua puluh pekerja, termasuk ibumu, harus mencari penghasilan lain. Beberapa minggu kemudian, air Sungai Kaliwangi memang mulai membaik di dekat pabrik. Namun saluran dari peternakan dan bengkel di hulu masih membawa limbah, dan tidak ada yang menanganinya. Warga yang dulu bersorak kini saling mencari kesalahan. Kamu berdiri di jembatan, memandangi air yang belum sepenuhnya jernih, dan mulai memikirkan apa yang sebenarnya telah terjadi.',
       reflectionQuestion:
         'Apa yang akan terjadi jika keputusan besar diambil hanya berdasarkan satu video yang belum terbukti?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Menghukum satu pihak sebelum ada uji data membuat pekerja kehilangan nafkah, sementara pencemar lain di hulu masih luput.',
+        nextStep:
+          'Nanti sebelum ikut menyebarkan tuduhan viral, kamu harus memeriksa data resmi dan melihat seluruh sumber masalahnya terlebih dahulu.',
+      },
     },
     {
       id: 'E2',
@@ -294,6 +301,13 @@ export const sungaiHitamCase: Case = {
       content:
         'Kamu tetap diam, dan tidak ada yang bertindak. Keluhan gatal semakin banyak, terutama pada anak-anak yang tinggal dekat sungai. Ikan-ikan di Sungai Kaliwangi mulai ditemukan mengambang, dan airnya mengeluarkan bau yang makin menyengat. Bu Rini membawa Dika berobat ke puskesmas, sementara warga mulai saling menuduh. Pabrik tahu tetap beroperasi seperti biasa, tetapi sumber limbah lain juga terus mengalir. Konflik pecah di pertemuan desa. Kamu duduk di sudut ruangan, menyadari bahwa diam ternyata bukan berarti aman.',
       reflectionQuestion: 'Sampai kapan diam masih bisa disebut pilihan yang aman?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Memilih diam demi menghindari konflik membuat pencemaran terus memburuk dan merugikan kesehatan warga.',
+        nextStep:
+          'Nanti kamu tidak boleh pasif saat melihat masalah bersama: suarakan pencarian bukti yang adil agar warga tidak dirugikan.',
+      },
     },
     {
       id: 'E3',
@@ -302,6 +316,13 @@ export const sungaiHitamCase: Case = {
         'Pemeriksaan semua sumber limbah berjalan sangat lambat. Setiap minggu ada saja alasan untuk menunda: surat izin belum keluar, petugas belum turun, atau anggaran belum tersedia. Sementara itu, tidak ada tindakan sementara yang diambil. Warga yang tinggal di dekat sungai tetap mengeluh gatal-gatal, dan Dika harus kembali berobat. Pabrik tahu masih beroperasi, peternakan dan bengkel di hulu juga begitu. Kamu menunggu hasil yang tak kunjung datang. Janji untuk memeriksa semuanya dengan adil perlahan berubah menjadi alasan untuk tidak melakukan apa-apa.',
       reflectionQuestion:
         'Kapan menunggu kepastian berubah menjadi membiarkan masalah terus berlanjut?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Menunggu pemeriksaan selesai tanpa tenggat waktu membuat masalah sungai tidak kunjung bergerak.',
+        nextStep:
+          'Nanti saat mengusulkan pemeriksaan, kamu harus sertakan batas waktu yang jelas dan langkah pengamanan sementara.',
+      },
     },
     {
       id: 'E4',
@@ -310,6 +331,13 @@ export const sungaiHitamCase: Case = {
         'Pak Darto menanggung seluruh biaya pengolahan limbah. Ia memasang instalasi sederhana dan air buangan pabriknya perlahan membaik. Namun biaya sebesar itu harus ditutup dengan cara lain. Sebagian pekerja diberhentikan, dan jam kerja yang lain dikurangi. Ibu kini hanya bekerja tiga hari dalam seminggu. Sungai Kaliwangi memang mulai terlihat lebih jernih di sekitar pabrik, meski sumber limbah di hulu masih perlu ditangani. Dapur-dapur warga yang bergantung pada pabrik kini lebih sepi. Kamu melihat air yang membaik dan meja makan yang berubah.',
       reflectionQuestion:
         'Siapa yang seharusnya ikut menanggung biaya ketika lingkungan membaik tetapi penghasilan warga berkurang?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Lingkungan sekitar pabrik membaik, tetapi beban biaya sepihak berdampak pada berkurangnya jam kerja warga.',
+        nextStep:
+          'Nanti kamu perlu mempertimbangkan solusi kolaborasi agar pemulihan lingkungan tetap adil bagi penghidupan warga sekitar.',
+      },
     },
     {
       id: 'E5',
@@ -318,6 +346,13 @@ export const sungaiHitamCase: Case = {
         'Desa dan pabrik menyepakati pembiayaan bersama. Dana desa membantu sebagian biaya instalasi, sisanya dicicil Pak Darto setiap bulan. Karena sejak awal kamu mengumpulkan bukti dan melibatkan banyak pihak, warga percaya pada proses ini. Mereka ikut membentuk kelompok pengawas air yang memeriksa sungai setiap minggu dan mencatat hasilnya secara terbuka. Peternakan serta bengkel di hulu juga diminta mengolah limbahnya. Setahun kemudian, Sungai Kaliwangi mulai pulih bertahap, dan pabrik tetap mempekerjakan ibu. Kamu melihat perubahan itu berawal dari bukti yang dipercaya bersama.',
       reflectionQuestion:
         'Bagaimana kepercayaan warga bisa membuat pemulihan lingkungan bertahan lebih lama?',
+      feedback: {
+        tone: 'positive',
+        summary:
+          'Luar biasa! Mengumpulkan bukti sejak awal membangun kepercayaan warga sehingga sungai pulih dan pekerja tetap aman.',
+        nextStep:
+          'Teruskan kebiasaan ini: kumpulkan fakta sebelum menuduh dan ajak semua pihak bekerja sama mencari jalan keluar.',
+      },
     },
     {
       id: 'E6',
@@ -326,6 +361,13 @@ export const sungaiHitamCase: Case = {
         'Desa dan pabrik akhirnya menandatangani kesepakatan pembiayaan bersama. Dana desa membantu sebagian biaya, sisanya dicicil Pak Darto. Sungai Kaliwangi perlahan membaik, dan ibu tetap bekerja di pabrik. Namun ingatan warga masih panjang. Sebagian orang menganggapmu sebagai pembela pabrik, sementara yang lain mencurigai kesepakatan itu hanya menguntungkan pemilik usaha. Pengawas air bentukan warga sulit mendapat sukarelawan. Setiap pertemuan desa terasa dingin. Pemulihan sungai berjalan, tetapi kepercayaan di antara warga belum benar-benar pulih.',
       reflectionQuestion:
         'Apa yang membuat sebuah kesepakatan bertahan, bukan hanya di atas kertas tetapi juga di antara warga?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Kesepakatan berhasil dibuat, tetapi rasa saling curiga masih tersisa karena di awal sempat terburu-buru.',
+        nextStep:
+          'Nanti sejak awal kamu harus menjaga sikap adil dan terbuka pada bukti supaya kepercayaan warga tidak retak.',
+      },
     },
   ],
 };

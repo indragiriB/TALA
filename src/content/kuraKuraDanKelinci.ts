@@ -216,6 +216,13 @@ export const kuraKuraDanKelinciCase: Case = {
         'Kura-kura resmi membawa pulang piala, tetapi ia merasa tidak nyaman karena gosip buruk tentang Kelinci terus menyebar di grup. Kelinci yang sebenarnya kelelahan menolong warga akhirnya memilih menjauh dari kegiatan hutan karena kecewa tidak ada yang mau mendengar ceritanya. Kura-kura pun menyadari bahwa kemenangan di papan tidak berarti apa-apa jika orang baik di sekitarnya justru disalahkan tanpa bukti yang jelas dan kuat.',
       reflectionQuestion:
         'Mengapa ikut menertawakan seseorang di grup sebelum tahu fakta sebenarnya bisa menyakiti orang lain?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Ikut menyimpulkan sebelum memeriksa fakta membuat Kelinci disalahkan meski sebenarnya ia baru saja menolong warga.',
+        nextStep:
+          'Nanti jangan langsung menghakimi atau ikut menertawakan teman di grup sebelum tahu cerita utuhnya.',
+      },
     },
     {
       id: 'E2',
@@ -224,6 +231,13 @@ export const kuraKuraDanKelinciCase: Case = {
         'Klarifikasi singkat membuat ejekan di grup berhenti. Kura-kura diakui sebagai juara lomba tahun ini karena ketekunannya berjalan tanpa menyerah. Meskipun masih ada beberapa warga yang belum membaca pesan klarifikasi, suasana hutan perlahan kembali damai. Kelinci juga mulai merasa lebih tenang dan lega karena beberapa temannya sudah mengetahui alasan sebenarnya ia tertidur, meskipun belum semua warga meminta maaf secara langsung kepadanya di grup.',
       reflectionQuestion:
         'Apa yang sebaiknya kita lakukan ketika menyadari kita pernah ikut menyebarkan gosip yang keliru?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Klarifikasi membantu meredakan gosip, meski beberapa warga belum sempat mendengar permintaan maaf secara terbuka.',
+        nextStep:
+          'Nanti jika pernah ikut salah sangka, sampaikan klarifikasi dengan jelas dan apresiasi kebaikan orang lain secara terbuka.',
+      },
     },
     {
       id: 'E3',
@@ -232,6 +246,13 @@ export const kuraKuraDanKelinciCase: Case = {
         'Pengumuman panitia disambut meriah di grup hutan. Kura-kura menerima piala juara lari atas ketekunannya, sementara Kelinci mendapat lencana kehormatan karena menolong anak landak. Para penonton yang sempat mengejek pun belajar untuk selalu memeriksa fakta sebelum menilai orang lain. Sejak hari itu, warga hutan berjanji tidak akan langsung percaya pada gosip dan selalu mencari tahu kebenaran cerita sebelum ikut menghakimi siapa pun.',
       reflectionQuestion:
         'Pelajaran apa yang bisa kamu ambil tentang memeriksa bukti sebelum menilai teman di dunia nyata?',
+      feedback: {
+        tone: 'positive',
+        summary:
+          'Tepat sekali! Kamu cek fakta langsung sebelum mengumumkan hasil dan menghargai kebaikan kedua tokoh.',
+        nextStep:
+          'Pertahankan kebiasaan ini: tanya dan cek fakta dulu sebelum menilai perilaku teman.',
+      },
     },
   ],
 };

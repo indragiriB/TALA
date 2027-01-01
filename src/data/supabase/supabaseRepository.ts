@@ -608,15 +608,29 @@ export function createSupabaseRepository(client: SupabaseClient): Repository {
 
       const assignments = ((assignRows ?? []) as DbAssignmentRow[]).map(mapAssignment);
       const students = (studentRows ?? []) as Array<{ id: string; class_id: string }>;
+      const allStudentIds = students.map((s) => s.id);
+
+      let completedStudentIds = new Set<string>();
+      if (allStudentIds.length > 0) {
+        const { data: compRows } = await client
+          .from('attempts')
+          .select('student_id')
+          .in('student_id', allStudentIds)
+          .eq('status', 'completed');
+        completedStudentIds = new Set(
+          ((compRows ?? []) as Array<{ student_id: string }>).map((row) => row.student_id),
+        );
+      }
 
       return classes.map((classroom) => {
         const classAssignments = assignments.filter((a) => a.classId === classroom.id);
         const classStudents = students.filter((s) => s.class_id === classroom.id);
+        const completedCount = classStudents.filter((s) => completedStudentIds.has(s.id)).length;
         return {
           classroom,
           assignments: classAssignments,
           memberCount: classStudents.length,
-          completedCount: 0,
+          completedCount,
         };
       });
     },

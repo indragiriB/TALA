@@ -185,6 +185,13 @@ export const informasiTanpaSumberCase: Case = {
         'Pagi berikutnya, bel berbunyi seperti biasa. Sekolah tetap masuk. Beberapa siswa yang percaya pada tangkapan layar itu tidak berangkat dan harus menjelaskan alasan mereka kepada wali kelas. Di grup kelas, suasana ramai oleh saling menyalahkan. Tangkapan layar lama itu akhirnya diketahui berasal dari pengumuman tahun lalu yang diedit. Kamu melihat pelajaran tentang menyebarkan informasi tanpa sumber, dan sekarang harus memikirkan cara memperbaikinya.',
       reflectionQuestion:
         'Apa yang sebaiknya kamu lakukan sebelum meneruskan sebuah informasi kepada orang lain?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Langsung meneruskan tangkapan layar tanpa cek sumber membuat teman-teman salah jadwal dan grup jadi saling menyalahkan.',
+        nextStep:
+          'Nanti sebelum klik Forward/Share, cek dulu tanggal, logo resmi, dan tanya ke wali kelas atau situs resmi sekolah.',
+      },
     },
     {
       id: 'E2',
@@ -192,6 +199,13 @@ export const informasiTanpaSumberCase: Case = {
       content:
         'Kamu memang tidak ikut menyebarkan kabar palsu, tetapi juga tidak memberi tahu teman-teman. Pagi berikutnya, beberapa teman tetap tidak berangkat karena mengira sekolah libur. Mereka baru tahu kebenarannya setelah wali kelas menelepon satu per satu. Di grup kelas, kamu diam saja saat teman-teman membicarakan tangkapan layar lama itu. Informasi yang benar tidak berguna jika disimpan sendiri. Kamu belajar bahwa memeriksa informasi adalah langkah pertama, dan membagikannya dengan jelas adalah langkah berikutnya.',
       reflectionQuestion: 'Kapan informasi yang sudah kamu ketahui perlu dibagikan kepada orang lain?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Kamu sudah pintar tidak ikut menyebar hoaks, tetapi menyimpan fakta benar sendirian membuat teman lain tetap dirugikan.',
+        nextStep:
+          'Nanti kalau sudah menemukan fakta resmi, segera bagikan tautan atau klarifikasi singkat ke grup supaya teman lain ikut terselamatkan.',
+      },
     },
     {
       id: 'E3',
@@ -200,6 +214,13 @@ export const informasiTanpaSumberCase: Case = {
         'Tautan pengumuman resmi itu langsung dibaca banyak teman. Beberapa orang mengucapkan terima kasih karena hampir saja tidak berangkat. Raka mengakui kesalahannya dan meminta maaf di grup kelas. Wali kelas mengingatkan semua siswa untuk selalu mencari sumber sebelum membagikan kabar. Suasana grup kelas kembali tenang. Besok pagi, semua temanmu masuk seperti biasa. Kamu belajar bahwa memeriksa satu informasi tidak hanya menyelamatkan jadwalmu sendiri, tetapi juga membantu orang lain tetap waspada.',
       reflectionQuestion:
         'Bagaimana kebiasaan memeriksa sumber bisa mengubah cara kamu mempercayai informasi di media sosial?',
+      feedback: {
+        tone: 'positive',
+        summary:
+          'Mantap! Kamu memverifikasi sumber resmi dan meluruskan kabar keliru dengan jelas di grup kelas.',
+        nextStep:
+          'Jadikan langkah "cek sumber lalu bagikan bukti resmi" sebagai kebiasaan tiap kali menerima kabar viral di media sosial.',
+      },
     },
   ],
 };

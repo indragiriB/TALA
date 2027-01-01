@@ -256,17 +256,17 @@ export function StoryEnding({
         </div>
       </header>
 
-      {/* Area utama dua kartu terpisah yang lapang */}
-      <div className="relative z-10 min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 lg:flex lg:items-center">
-        <div className="mx-auto grid w-full max-w-6xl gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-8">
-          {/* Kolom kiri: Tala + hasil ending + peta ringkas + tombol aksi */}
-          <section className="flex flex-col gap-4">
+      {/* Area utama: Tala + Peta Ending -> (Akhir Cerita || Catatan & Saran Tala) -> Refleksi */}
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
+        <div className="mx-auto my-auto flex w-full max-w-6xl flex-col gap-4">
+          {/* Bar atas: Maskot Tala + Peta Ending + Tombol Aksi */}
+          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row sm:items-end">
             <div className="flex flex-col items-center text-center sm:flex-row sm:items-end sm:gap-4 sm:text-left">
               <button
                 type="button"
                 onClick={() => setTalaHop((h) => h + 1)}
                 aria-label="Sapa Tala yang merayakan akhir cerita"
-                className="relative size-28 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:size-32"
+                className="relative size-20 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus sm:size-24"
               >
                 <span
                   aria-hidden="true"
@@ -286,7 +286,7 @@ export function StoryEnding({
               <button
                 type="button"
                 onClick={() => setIsMapOpen(true)}
-                className="mt-2 inline-flex cursor-pointer flex-col items-center gap-1.5 rounded-card border-2 border-ink bg-surface/95 px-4 py-2.5 shadow-soft transition hover:-translate-y-0.5 hover:bg-peach/40 sm:mt-0 sm:items-start"
+                className="mt-2 inline-flex cursor-pointer flex-col items-center gap-1.5 rounded-card border-2 border-ink bg-surface/95 px-4 py-2 shadow-soft transition hover:-translate-y-0.5 hover:bg-peach/40 sm:mt-0 sm:items-start"
               >
                 <span className="text-[11px] font-extrabold tracking-[0.12em] text-primary uppercase">
                   {newlyUnlockedId === ending.id ? 'Ending baru terbuka' : 'Peta Ending'}
@@ -300,191 +300,232 @@ export function StoryEnding({
               </button>
             </div>
 
-            <article className="rounded-panel border-2 border-ink bg-surface/95 p-5 shadow-card sm:p-6">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Button
+                type="button"
+                size="sm"
+                onClick={onReplay}
+                disabled={isStarting}
+              >
+                <RefreshIcon className="size-4" />
+                {isStarting ? 'Menyiapkan…' : 'Main lagi'}
+              </Button>
+              <ButtonLink to="/#kasus" variant="secondary" size="sm">
+                Kasus lain
+                <ArrowRightIcon className="size-4" />
+              </ButtonLink>
+              <ButtonLink to="/" variant="secondary" size="sm">
+                Beranda
+              </ButtonLink>
+            </div>
+          </div>
+
+          {startError ? (
+            <p
+              role="alert"
+              className="flex items-start gap-2 rounded-xl border-2 border-danger bg-danger-soft px-3.5 py-2.5 text-xs font-semibold text-danger"
+            >
+              <AlertIcon className="mt-0.5 size-4 shrink-0" />
+              {startError}
+            </p>
+          ) : null}
+
+          {/* Baris 1: Akhir Cerita & Feedback Tala sejajar */}
+          <div
+            className={cn(
+              'grid gap-4 lg:items-stretch lg:gap-5',
+              ending.feedback ? 'lg:grid-cols-2' : 'lg:grid-cols-1',
+            )}
+          >
+            <article className="flex flex-col rounded-panel border-2 border-ink bg-surface/95 p-4 shadow-card sm:p-5">
               <p className="text-[11px] font-extrabold tracking-[0.14em] text-primary uppercase">
                 Tala · Akhir Cerita
               </p>
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-1.5 text-xl font-extrabold tracking-tight text-ink outline-none sm:text-2xl"
+                className="mt-1 text-xl font-extrabold tracking-tight text-ink outline-none sm:text-2xl"
               >
                 {ending.title}
               </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">
                 {ending.content}
               </p>
-
-              {startError ? (
-                <p
-                  role="alert"
-                  className="mt-4 flex items-start gap-2 rounded-xl bg-danger-soft px-3 py-2 text-xs font-semibold text-danger"
-                >
-                  <AlertIcon className="mt-0.5 size-4 shrink-0" />
-                  {startError}
-                </p>
-              ) : null}
-
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={onReplay}
-                  disabled={isStarting}
-                >
-                  <RefreshIcon className="size-4" />
-                  {isStarting ? 'Menyiapkan…' : 'Main lagi'}
-                </Button>
-                <ButtonLink to="/#kasus" variant="secondary" size="sm">
-                  Kasus lain
-                  <ArrowRightIcon className="size-4" />
-                </ButtonLink>
-                <ButtonLink to="/" variant="ghost" size="sm">
-                  Beranda
-                </ButtonLink>
-              </div>
             </article>
-          </section>
 
-          {/* Kolom kanan: kartu refleksi terpisah yang bersih & lega */}
+            {ending.feedback ? (
+              <aside
+                aria-label="Catatan dan saran Tala"
+                className={cn(
+                  'flex flex-col justify-between rounded-panel border-2 border-ink p-4 shadow-card sm:p-5',
+                  ending.feedback.tone === 'positive'
+                    ? 'bg-emerald-100/95'
+                    : ending.feedback.tone === 'caution'
+                      ? 'bg-blush/75'
+                      : 'bg-sky/75',
+                )}
+              >
+                <div>
+                  <p className="text-[11px] font-extrabold tracking-[0.14em] text-primary uppercase">
+                    Catatan &amp; Saran Tala
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed font-extrabold text-ink sm:text-base">
+                    {ending.feedback.summary}
+                  </p>
+                </div>
+
+                <div className="mt-3 rounded-card border-2 border-ink/25 bg-surface/90 p-3.5">
+                  <p className="text-[11px] font-extrabold tracking-[0.1em] text-primary uppercase">
+                    Saran ke depan
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed font-semibold text-ink sm:text-sm">
+                    {ending.feedback.nextStep}
+                  </p>
+                </div>
+              </aside>
+            ) : null}
+          </div>
+
+          {/* Baris 2: Kartu Refleksi Akhir */}
           <section
             aria-labelledby="reflection-card-heading"
-            className="rounded-panel border-2 border-ink bg-surface/95 p-5 shadow-card sm:p-7"
+            className="rounded-panel border-2 border-ink bg-surface/95 p-4 shadow-card sm:p-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <p className="text-[11px] font-extrabold tracking-[0.14em] text-primary uppercase">
-                  Refleksi Akhir
-                </p>
-                {savedSuccess ? (
-                  <span
-                    role="status"
-                    className="inline-flex items-center gap-1 rounded-full border border-ink bg-primary-soft px-2 py-0.5 text-[10px] font-extrabold text-ink"
-                  >
-                    <CheckIcon className="size-3 text-primary" />
-                    Tersimpan
-                  </span>
-                ) : null}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowExample((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-ink/30 bg-canvas px-2.5 py-1 text-[11px] font-extrabold text-primary transition hover:border-ink hover:bg-primary-soft"
-              >
-                <InfoIcon className="size-3.5" />
-                {showExample ? 'Tutup contoh' : 'Contoh'}
-              </button>
-            </div>
-
-            <h2
-              id="reflection-card-heading"
-              className="mt-2.5 text-lg leading-snug font-extrabold tracking-tight text-ink sm:text-xl"
-            >
-              {ending.reflectionQuestion}
-            </h2>
-
-            {showExample ? (
-              <p className="animate-chat-badge mt-3 rounded-xl border border-ink/25 bg-sky/35 px-3.5 py-2.5 text-xs leading-relaxed font-semibold text-ink">
-                {exampleText}
-              </p>
-            ) : null}
-
-            <form onSubmit={handleReflectionSubmit} noValidate className="mt-5 space-y-4">
-              {/* Pilihan sikap cepat */}
-              <div className="flex flex-wrap gap-2">
-                {STANCE_OPTIONS.map((option) => {
-                  const active = selectedStance === option.id;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedStance(option.id);
-                        setSavedSuccess(false);
-                        playToggleOn();
-                      }}
-                      aria-pressed={active}
-                      className={cn(
-                        'cursor-pointer rounded-full border-2 px-3 py-1.5 text-xs font-extrabold transition',
-                        active
-                          ? 'border-ink bg-peach text-ink shadow-[2px_2px_0_#18181B]'
-                          : 'border-ink/25 bg-canvas text-ink-soft hover:border-ink hover:bg-peach/40',
-                      )}
-                    >
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Kotak tulis bersih & lapang */}
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-6">
               <div>
-                <label htmlFor="reflection-text" className="sr-only">
-                  Tulis refleksimu
-                </label>
-                <textarea
-                  ref={textareaRef}
-                  id="reflection-text"
-                  rows={3}
-                  value={reflection}
-                  disabled={isSaving}
-                  onChange={(event) => {
-                    setReflection(event.target.value);
-                    setSavedSuccess(false);
-                  }}
-                  placeholder="Tulis 1–2 kalimat singkat tentang apa yang kamu pelajari…"
-                  className="block w-full resize-y rounded-card border-2 border-ink bg-canvas px-4 py-3 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-70 sm:text-[0.95rem]"
-                />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <p className="text-[11px] font-extrabold tracking-[0.14em] text-primary uppercase">
+                      Refleksi Akhir
+                    </p>
+                    {savedSuccess ? (
+                      <span
+                        role="status"
+                        className="inline-flex items-center gap-1 rounded-full border border-ink bg-primary-soft px-2 py-0.5 text-[10px] font-extrabold text-ink"
+                      >
+                        <CheckIcon className="size-3 text-primary" />
+                        Tersimpan
+                      </span>
+                    ) : null}
+                  </div>
 
-                {/* Pemantik opsional di bawah kotak tulis */}
-                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                  <span className="mr-0.5 text-[11px] font-semibold text-ink-muted">
-                    Bingung mulai?
-                  </span>
-                  {REFLECTION_STARTERS.map((starter) => (
-                    <button
-                      key={starter}
-                      type="button"
-                      onClick={() => handleApplyStarter(starter)}
-                      className="cursor-pointer rounded-full border border-ink/25 bg-surface px-2.5 py-1 text-[11px] font-bold text-ink-soft transition hover:border-ink hover:bg-lavender/50 hover:text-ink"
-                    >
-                      + {starter.trim()}
-                    </button>
-                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setShowExample((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-ink/30 bg-canvas px-2.5 py-1 text-[11px] font-extrabold text-primary transition hover:border-ink hover:bg-primary-soft"
+                  >
+                    <InfoIcon className="size-3.5" />
+                    {showExample ? 'Tutup contoh' : 'Contoh'}
+                  </button>
+                </div>
+
+                <h2
+                  id="reflection-card-heading"
+                  className="mt-2 text-base leading-snug font-extrabold tracking-tight text-ink sm:text-lg"
+                >
+                  {ending.reflectionQuestion}
+                </h2>
+
+                {showExample ? (
+                  <p className="animate-chat-badge mt-2.5 rounded-xl border border-ink/25 bg-sky/35 px-3 py-2 text-xs leading-relaxed font-semibold text-ink">
+                    {exampleText}
+                  </p>
+                ) : null}
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {STANCE_OPTIONS.map((option) => {
+                    const active = selectedStance === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedStance(option.id);
+                          setSavedSuccess(false);
+                          playToggleOn();
+                        }}
+                        aria-pressed={active}
+                        className={cn(
+                          'cursor-pointer rounded-full border-2 px-3 py-1 text-xs font-extrabold transition',
+                          active
+                            ? 'border-ink bg-peach text-ink shadow-[2px_2px_0_#18181B]'
+                            : 'border-ink/25 bg-canvas text-ink-soft hover:border-ink hover:bg-peach/40',
+                        )}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {saveError ? (
-                <p
-                  role="alert"
-                  className="flex items-start gap-2 rounded-xl border-2 border-danger bg-danger-soft px-3.5 py-2.5 text-xs font-semibold text-danger"
-                >
-                  <AlertIcon className="mt-0.5 size-4 shrink-0" />
-                  {saveError}
-                </p>
-              ) : null}
+              <form onSubmit={handleReflectionSubmit} noValidate className="space-y-2.5">
+                <div>
+                  <label htmlFor="reflection-text" className="sr-only">
+                    Tulis refleksimu
+                  </label>
+                  <textarea
+                    ref={textareaRef}
+                    id="reflection-text"
+                    rows={2}
+                    value={reflection}
+                    disabled={isSaving}
+                    onChange={(event) => {
+                      setReflection(event.target.value);
+                      setSavedSuccess(false);
+                    }}
+                    placeholder="Tulis 1–2 kalimat singkat tentang apa yang kamu pelajari…"
+                    className="block w-full resize-y rounded-card border-2 border-ink bg-canvas px-3.5 py-2.5 text-sm leading-relaxed text-ink placeholder:text-ink-muted/70 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:opacity-70"
+                  />
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <p
-                  className={cn(
-                    'text-xs font-bold tabular-nums',
-                    isReadyToSave ? 'text-emerald-700' : 'text-ink-muted',
-                  )}
-                >
-                  {isReadyToSave
-                    ? `✓ Siap disimpan (${trimmedReflection.length} karakter)`
-                    : `${trimmedReflection.length}/${MIN_REFLECTION_LENGTH} karakter`}
-                </p>
-                <Button type="submit" size="md" disabled={isSaving}>
-                  {isSaving
-                    ? 'Menyimpan…'
-                    : savedSuccess
-                      ? 'Perbarui refleksi'
-                      : 'Simpan refleksi'}
-                </Button>
-              </div>
-            </form>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <span className="mr-0.5 text-[11px] font-semibold text-ink-muted">
+                      Bingung mulai?
+                    </span>
+                    {REFLECTION_STARTERS.map((starter) => (
+                      <button
+                        key={starter}
+                        type="button"
+                        onClick={() => handleApplyStarter(starter)}
+                        className="cursor-pointer rounded-full border border-ink/25 bg-surface px-2.5 py-0.5 text-[11px] font-bold text-ink-soft transition hover:border-ink hover:bg-lavender/50 hover:text-ink"
+                      >
+                        + {starter.trim()}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {saveError ? (
+                  <p
+                    role="alert"
+                    className="flex items-start gap-2 rounded-xl border-2 border-danger bg-danger-soft px-3.5 py-2 text-xs font-semibold text-danger"
+                  >
+                    <AlertIcon className="mt-0.5 size-4 shrink-0" />
+                    {saveError}
+                  </p>
+                ) : null}
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p
+                    className={cn(
+                      'text-xs font-bold tabular-nums',
+                      isReadyToSave ? 'text-emerald-700' : 'text-ink-muted',
+                    )}
+                  >
+                    {isReadyToSave
+                      ? `✓ Siap disimpan (${trimmedReflection.length} karakter)`
+                      : `${trimmedReflection.length}/${MIN_REFLECTION_LENGTH} karakter`}
+                  </p>
+                  <Button type="submit" size="sm" disabled={isSaving}>
+                    {isSaving
+                      ? 'Menyimpan…'
+                      : savedSuccess
+                        ? 'Perbarui refleksi'
+                        : 'Simpan refleksi'}
+                  </Button>
+                </div>
+              </form>
+            </div>
           </section>
         </div>
       </div>

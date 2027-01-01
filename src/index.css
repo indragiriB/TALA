@@ -384,6 +384,52 @@
   }
 }
 
+@keyframes char-shiver {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(-2px) translateY(1px);
+  }
+  75% {
+    transform: translateX(2px) translateY(1px);
+  }
+}
+
+@keyframes char-celebrate {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-10px) scale(1.04);
+  }
+  70% {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+@keyframes phone-buzz {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0deg);
+  }
+  84% {
+    transform: rotate(-4deg);
+  }
+  88% {
+    transform: rotate(4deg);
+  }
+  92% {
+    transform: rotate(-3deg);
+  }
+  96% {
+    transform: rotate(3deg);
+  }
+}
+
 @utility animate-chat-left {
   animation: chat-pop-left 0.34s var(--ease-soft) both;
 }
@@ -452,6 +498,18 @@
 
 @utility animate-cursor-blink {
   animation: cursor-blink 0.85s step-end infinite;
+}
+
+@utility animate-char-shiver {
+  animation: char-shiver 0.45s ease-in-out infinite;
+}
+
+@utility animate-char-celebrate {
+  animation: char-celebrate 1.4s var(--ease-soft) infinite;
+}
+
+@utility animate-phone-buzz {
+  animation: phone-buzz 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

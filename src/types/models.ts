@@ -101,6 +101,15 @@ export interface Scene {
   choices: Choice[];
 }
 
+export interface EndingFeedback {
+  /** Nada umpan balik untuk warna & penekanan kartu. */
+  tone: 'positive' | 'reflective' | 'caution';
+  /** Penjelasan singkat apa yang terjadi dari keputusanmu. */
+  summary: string;
+  /** Saran konkret ("nanti kamu harusnya...") untuk situasi nyata. */
+  nextStep: string;
+}
+
 export interface Ending {
   id: string;
   title: string;
@@ -108,6 +117,8 @@ export interface Ending {
   content: string;
   /** Satu pertanyaan renungan yang mengakhiri cerita. */
   reflectionQuestion: string;
+  /** Umpan balik otomatis & saran langkah ke depan setelah cerita selesai. */
+  feedback?: EndingFeedback;
 }
 
 export type CaseStatus = 'draft' | 'published' | 'archived';

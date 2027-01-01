@@ -6,6 +6,7 @@ import { EndingMapDrawer } from '@/components/story/EndingMap';
 import { HistoryDrawer } from '@/components/story/HistoryDrawer';
 import { PixelBackground } from '@/components/story/PixelBackground';
 import { ReplyOption } from '@/components/story/ReplyOption';
+import { SceneStageProp } from '@/components/story/SceneStageProp';
 import { SoundToggleButton } from '@/components/story/SoundToggleButton';
 import { Button } from '@/components/ui/Button';
 import {
@@ -97,11 +98,11 @@ function getSpeakerBadgeClass(name: string): string {
 }
 
 const REACTION_BADGE: Record<CharacterMood, { label: string; badgeClass: string }> = {
-  happy: { label: '😊 Lega', badgeClass: 'bg-peach text-ink' },
-  surprised: { label: '😮 Kaget', badgeClass: 'bg-sky text-ink' },
-  worried: { label: '😟 Terdampak', badgeClass: 'bg-blush text-ink' },
-  thinking: { label: '🤔 Menimbang', badgeClass: 'bg-lavender text-ink' },
-  idle: { label: '💬 Menyimak', badgeClass: 'bg-surface text-ink' },
+  happy: { label: 'Lega', badgeClass: 'bg-peach text-ink' },
+  surprised: { label: 'Kaget', badgeClass: 'bg-sky text-ink' },
+  worried: { label: 'Terdampak', badgeClass: 'bg-blush text-ink' },
+  thinking: { label: 'Menimbang', badgeClass: 'bg-lavender text-ink' },
+  idle: { label: 'Menyimak', badgeClass: 'bg-surface text-ink' },
 };
 
 function StageSprite({
@@ -174,7 +175,11 @@ function StageSprite({
             ? 'animate-hop'
             : isTalking
               ? 'animate-talking-bob'
-              : 'animate-float',
+              : effectiveMood === 'worried'
+                ? 'animate-char-shiver'
+                : effectiveMood === 'happy'
+                  ? 'animate-char-celebrate'
+                  : 'animate-float',
         )}
       >
         {isUser ? (
@@ -570,14 +575,25 @@ export function StoryChat({
             )}
           </div>
 
-          {/* Kartu lampiran media (video/screenshot) bila ada di adegan S1 */}
-          {currentBeat.showAttachment && !pendingChoice ? (
-            <div className="animate-stage-enter hidden max-w-xs self-center md:block">
-              <ChatAttachment
+          {/* Properti visual interaktif di tengah panggung (sesuai konteks ucapan) */}
+          {!pendingChoice ? (
+            <div className="flex flex-col items-center gap-2 self-center">
+              <SceneStageProp
                 caseId={storyCase.id}
                 sceneId={scene.id}
-                messageIndex={0}
+                isNarrator={currentBeat.isNarrator}
+                speaker={currentBeat.speaker}
+                messageIndex={currentBeat.messageIndex}
               />
+              {currentBeat.showAttachment ? (
+                <div className="animate-stage-enter hidden max-w-xs md:block">
+                  <ChatAttachment
+                    caseId={storyCase.id}
+                    sceneId={scene.id}
+                    messageIndex={0}
+                  />
+                </div>
+              ) : null}
             </div>
           ) : null}
 

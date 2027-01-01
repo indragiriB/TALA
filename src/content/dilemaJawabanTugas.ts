@@ -173,6 +173,13 @@ export const dilemaJawabanTugasCase: Case = {
         'Tugas Nadia terkumpul dengan jawaban yang sebagian besar bukan hasil kerjanya sendiri. Beberapa hari kemudian, nilai tugasnya bagus. Namun saat ujian lisan, ia kesulitan menjawab pertanyaan guru tentang langkah pengerjaan yang seharusnya ia pahami. Di depan kelas, Nadia terdiam sambil menunduk. Sepulang sekolah, ia berkata pelan bahwa ia jadi bergantung pada jawabanmu dan tidak belajar apa-apa. Nilai di kertasnya bagus, tetapi kepercayaan dirinya pada kemampuan sendiri justru berkurang.',
       reflectionQuestion:
         'Jika kamu berada di posisi Nadia, bantuan seperti apa yang benar-benar kamu butuhkan?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Memberikan jawaban mentah memang menyelamatkan nilai tugas malam itu, tetapi membuat Nadia tidak memahami materinya saat ujian.',
+        nextStep:
+          'Nanti kalau sahabatmu kesulitan tugas, kamu harus menolak memberi contekan dan tawarkan menjelaskan langkah pengerjaannya.',
+      },
     },
     {
       id: 'E2',
@@ -181,6 +188,13 @@ export const dilemaJawabanTugasCase: Case = {
         'Nadia mengumpulkan tugasnya terlambat dan harus mengikuti remedial. Ia memang tidak menyalin jawabanmu, tetapi juga tidak mendapat bantuan saat kesulitan. Beberapa hari kemudian, ia mulai jarang mengobrol denganmu dan memilih duduk bersama kelompok lain. Kamu merasa keputusanmu sudah benar secara aturan. Namun kamu juga sadar bahwa caramu menolak membuat Nadia merasa tidak dianggap sebagai teman. Aturan bisa ditegakkan dengan tegas, tetapi hubungan pertemanan bisa retak karena cara menyampaikannya.',
       reflectionQuestion:
         'Bagaimana menolak permintaan teman tanpa membuatnya merasa dijauhi?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Kamu sudah menjaga kejujuran aturan, tetapi penolakan tanpa empati membuat persahabatan kalian menjauh.',
+        nextStep:
+          'Nanti saat menolak permintaan yang salah, sampaikan dengan lembut dan tawarkan bantuan belajar bersama agar ia tetap merasa didukung.',
+      },
     },
     {
       id: 'E3',
@@ -189,6 +203,13 @@ export const dilemaJawabanTugasCase: Case = {
         'Dengan wajah lelah, Nadia terus mencoba menyelesaikan soal terakhir sambil kamu memberi petunjuk. Ketika jawabannya akhirnya benar, ia bersorak pelan di seberang layar. Nilai tugasnya memang tidak sempurna, tetapi itu hasil usahanya sendiri. Sejak malam itu, Nadia jadi lebih sering bertanya dan mengerjakan tugas lebih awal. Ia berkata bahwa kamu menolongnya tanpa membuatnya merasa bodoh. Kamu belajar bahwa membantu sahabat tidak selalu berarti memberi jawaban, tetapi menemani sampai ia mampu menemukannya sendiri.',
       reflectionQuestion:
         'Bantuan seperti apa yang membuat seseorang menjadi lebih mandiri, bukan semakin bergantung?',
+      feedback: {
+        tone: 'positive',
+        summary:
+          'Keren! Kamu menjaga kejujuran akademik sekaligus menjadi sahabat yang sabar membimbing.',
+        nextStep:
+          'Pertahankan cara ini: tolong teman dengan mengajari prosesnya sampai ia bisa mandiri, bukan memberi hasil instan.',
+      },
     },
   ],
 };

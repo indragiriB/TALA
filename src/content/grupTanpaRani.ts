@@ -219,6 +219,13 @@ export const grupTanpaRaniCase: Case = {
         'Karena semua teman sepakat menutupi kejadian di grup, ejekan yang dialami Rani tidak pernah benar-benar ditangani. Dua minggu kemudian, Rani memutuskan pindah sekolah dengan perasaan sangat terluka dan kecewa. Bangkunya kosong lebih lama, dan barulah seluruh kelas menyadari betapa berat dampak kata-kata serta candaan yang merendahkan orang lain. Dira dan Bimo pun menyesal mendalam, tetapi kepercayaan yang sudah hilang tidak mudah kembali seperti semula.',
       reflectionQuestion:
         'Jika candaan di grup mulai menyakiti seseorang, kapan seharusnya kita berhenti dan berani menghentikannya?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Menutupi ejekan atau ikut tertawa di grup membuat korban merasa sendirian hingga memilih pergi.',
+        nextStep:
+          'Nanti kalau ada grup yang mengejek teman, kamu harus berani menolak ikut berkomentar, menyapa korban secara pribadi, lalu melapor ke guru BK tanpa menyebar ulang fotonya.',
+      },
     },
     {
       id: 'E2',
@@ -227,6 +234,13 @@ export const grupTanpaRaniCase: Case = {
         'Guru BK akhirnya mengetahui persoalan ini dan meminta grup terpisah itu segera dibubarkan. Tidak ada lagi ejekan terbuka yang dikirim, tetapi suasana kelas tetap terasa dingin dan canggung. Rani kembali bersekolah namun masih sering duduk sendiri di sudut ruangan saat jam istirahat. Kamu sadar bahwa menghentikan ejekan saja belum cukup; seorang teman yang terluka juga butuh dukungan nyata agar merasa diterima kembali.',
       reflectionQuestion:
         'Mengapa diam atau sekadar membubarkan grup saja terkadang belum cukup untuk memulihkan rasa aman temanmu?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Masalahnya berhenti di permukaan, tetapi Rani masih merasa terasing karena belum ada dukungan teman di kelas.',
+        nextStep:
+          'Nanti kamu tidak cukup hanya diam atau membubarkan grup: ajak temanmu mengobrol, temani saat istirahat, dan bantu bangun suasana kelas yang ramah lagi.',
+      },
     },
     {
       id: 'E3',
@@ -235,6 +249,13 @@ export const grupTanpaRaniCase: Case = {
         'Keberanianmu mendukung Rani dan melapor secara bijak membuka jalan bagi dialog yang aman bersama guru BK dan orang tua. Dira dan Bimo diminta memahami dampak perbuatan mereka dan meminta maaf dengan tulus kepada Rani. Perlahan Rani kembali tersenyum ceria dan berani berbicara di depan kelas lagi. Akhirnya, seluruh teman sekelas belajar bahwa teman sejati tidak tinggal diam ketika seseorang disudutkan sendirian.',
       reflectionQuestion:
         'Langkah kecil apa yang bisa kamu lakukan jika suatu hari melihat temanmu dikucilkan di grup chat?',
+      feedback: {
+        tone: 'positive',
+        summary:
+          'Pilihanmu tepat! Kamu menolak perundungan, mendampingi Rani, dan mencari bantuan guru BK dengan aman.',
+        nextStep:
+          'Pertahankan keberanian ini di kehidupan nyata: simpan bukti secukupnya, dukung teman yang tersudut, dan libatkan orang dewasa yang dipercaya.',
+      },
     },
   ],
 };

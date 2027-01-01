@@ -221,6 +221,13 @@ export const kancilDanPakTaniCase: Case = {
         'Kebun Pak Tani memang terlindungi pagar tinggi dan Kancil pergi menjauh. Namun tanpa pengawasan hewan hutan, hama belalang justru makin sering menyerang daun timun saat malam hari. Di sisi lain, warga hutan masih kesulitan mencari makan karena kemarau belum berakhir. Hubungan antara desa dan penghuni hutan pun menjadi renggang. Pak Tani akhirnya menyadari bahwa pagar saja tidak cukup untuk menjaga kebun dan lingkungan sekitarnya.',
       reflectionQuestion:
         'Apakah hukuman yang tegas selalu menyelesaikan akar masalah jika penyebab utamanya belum diatasi?',
+      feedback: {
+        tone: 'caution',
+        summary:
+          'Menghukum atau memasang jebakan hanya menghentikan masalah sesaat, sementara akar masalah kelaparan dan hama justru memburuk.',
+        nextStep:
+          'Nanti sebelum menghukum, cari tahu dulu alasan di balik tindakan orang lain agar solusinya menyentuh akar masalah.',
+      },
     },
     {
       id: 'E2',
@@ -229,6 +236,13 @@ export const kancilDanPakTaniCase: Case = {
         'Selama musim kemarau, keluarga Kancil tidak lagi kelaparan karena mendapat bagian timun sisa panen yang masih layak dimakan. Pak Tani juga tidak kehilangan hasil panen utamanya. Saat musim hujan tiba, hutan kembali subur dan Kancil kembali mencari buah-buahan di dalam hutan seperti biasa. Meskipun begitu, bantuan ini belum mengajak Kancil ikut menjaga kebun, sehingga hama masih bisa menyerang tanaman tanpa ada yang mengusirnya.',
       reflectionQuestion:
         'Apa perbedaan antara memberi bantuan sementara dan membangun kerja sama jangka panjang?',
+      feedback: {
+        tone: 'reflective',
+        summary:
+          'Berbagi sisa panen membantu mengatasi kelaparan sementara, tetapi belum membangun kerja sama jangka panjang.',
+        nextStep:
+          'Nanti coba pikirkan solusi dua arah supaya kedua belah pihak sama-sama terbantu dan bertanggung jawab.',
+      },
     },
     {
       id: 'E3',
@@ -237,6 +251,13 @@ export const kancilDanPakTaniCase: Case = {
         'Kerja sama antara Pak Tani dan warga hutan berjalan lancar. Kancil membantu mengawasi kebun dari hama, sementara warga desa ikut membersihkan saluran air menuju hutan agar tidak kering lagi. Hasil panen Pak Tani meningkat dan tidak ada lagi yang mengambil timun secara diam-diam. Karena saling percaya dan mau mendengarkan, masalah kelaparan serta kerusakan kebun dapat diselesaikan bersama dengan cara yang damai dan adil.',
       reflectionQuestion:
         'Bagaimana cara mendengarkan dua pihak yang berselisih agar menghasilkan jalan keluar yang adil?',
+      feedback: {
+        tone: 'positive',
+        summary:
+          'Hebat! Mendengarkan kedua sisi menghasilkan solusi adil: kebun aman dari hama dan warga hutan tidak lagi kelaparan.',
+        nextStep:
+          'Teruskan sikap adil ini saat ada perselisihan: dengarkan kebutuhan semua pihak lalu cari jalan kerja sama.',
+      },
     },
   ],
 };
